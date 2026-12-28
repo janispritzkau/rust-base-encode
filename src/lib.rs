@@ -87,7 +87,7 @@ pub fn from_str(string: &str, base: u8, chars: &[u8]) -> Option<Vec<u8>> {
     decode(
         &string
             .chars()
-            .map(|c| chars.iter().position(|&a| a == c as u8).map(|x| x as u8))
+            .map(|c| chars.iter().position(|&a| a as char == c).map(|x| x as u8))
             .collect::<Option<Vec<_>>>()?,
         base,
     )
