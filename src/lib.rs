@@ -6,25 +6,28 @@
 //! use base_encode::*;
 //!
 //! let data = vec![0x27, 0x10];
-//! encode(&data, 10) // [1, 0, 0, 0, 0]
+//! assert_eq!(encode(&data, 10), [1, 0, 0, 0, 0]);
 //! ```
 //!
 //! Leading zeros are preserved.
 //!
 //! ```rust
-//! encode(&[0, 0, 128], 36) // [0, 0, 3, 14]
+//! # use base_encode::*;
+//! assert_eq!(encode(&[0, 0, 128], 36), [0, 0, 3, 20]);
 //! ```
 //!
 //! ```rust
-//! decode(&[0, 2, 5, 6], 10) // [0, 1, 0]
+//! # use base_encode::*;
+//! assert_eq!(decode(&[0, 2, 5, 6], 10).unwrap(), [0, 1, 0]);
 //! ```
 //!
 //! ## Encode / decode strings
 //!
 //! ```rust
-//! from_str("255", 10, b"0123456789").unwrap() // [0xff]
+//! # use base_encode::*;
+//! assert_eq!(from_str("255", 10, b"0123456789").unwrap(), [0xff]);
 //!
-//! to_string(&[0xa], 2, b"OX").unwrap() // "XOXO"
+//! assert_eq!(to_string(&[0xa], 2, b"OX").unwrap(), "XOXO");
 //! ```
 
 pub mod utils;
@@ -38,7 +41,7 @@ pub fn encode(buf: &[u8], base: u8) -> Vec<u8> {
     let mut num = utils::from_bytes_be(buf);
     let mut digits = Vec::new();
 
-    while num.len() > 1 || num[0] != 0 {
+    while num.iter().any(|&d| d != 0) {
         digits.push(utils::div_rem(&mut num, base as utils::DoubleDigit) as u8);
     }
 
